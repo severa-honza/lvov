@@ -98,7 +98,7 @@ p{margin:0}
 .s1 .name small{display:block;font-family:var(--body);font-weight:400;font-size:17px;color:var(--sub);margin-top:6px}
 .s1 .gate{position:absolute;left:470px;bottom:70px;width:150px;height:182px;opacity:.9}
 .gate path,.gate rect,.gate line{fill:none;stroke:#0a2350;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1}
-.active .gate path,.active .gate rect,.active .gate line{animation:ink 2.2s .5s cubic-bezier(.6,0,.1,1) forwards}
+.active .gate path,.active .gate rect,.active .gate line{animation:ink 1s .4s cubic-bezier(.6,0,.1,1) forwards}
 @keyframes ink{to{stroke-dashoffset:0}}
 .qr{position:absolute;width:96px;height:96px;border:2px dashed var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--sub);text-align:center;line-height:1.4}
 .s1 .qr{left:80px;bottom:60px}
@@ -772,9 +772,9 @@ body{transition:background .9s cubic-bezier(.6,0,.1,1)}
     if(!calm){
       [].forEach.call(slide.querySelectorAll('.w>span'),function(w,i){w.animate([{transform:'translateY(115%)'},{transform:'none'}],{duration:800,delay:240+i*40,easing:EASE,fill:'backwards'})});
       [].forEach.call(slide.querySelectorAll('.in'),function(el,i){el.animate([{opacity:0,transform:'translate('+dir*60+'px,22px)'},{opacity:1,transform:'none'}],{duration:800,delay:360+i*110,easing:EASE,fill:'backwards'})});
-      var fr=slide.querySelector('.frame');if(fr)fr.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,delay:(slide===slides[0]&&dir>=0)?2700:0,easing:'cubic-bezier(.6,0,.1,1)',fill:'backwards'});
+      var fr=slide.querySelector('.frame');if(fr)fr.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,delay:(slide===slides[0]&&dir>=0)?1500:0,easing:'cubic-bezier(.6,0,.1,1)',fill:'backwards'});
     }
-    countUp(slide);if(slide===slides[0]){rl=0;lap=0;if(!calm&&dir>=0)timers.push(setTimeout(function(){if(cur===0)reel(0)},2700));else reel(0)}
+    countUp(slide);if(slide===slides[0]){rl=0;lap=0;if(!calm&&dir>=0)timers.push(setTimeout(function(){if(cur===0)reel(0)},1500));else reel(0)}
     var p4=slide.querySelector('#pic4');if(p4){p4.children[0].style.backgroundImage='url('+TP['osobni-1']+')';p4.children[1].style.backgroundImage='url('+TP['osobni-2']+')';p4.classList.toggle('two',dir<0||calm);if(dir>=0&&!calm)timers.push(setTimeout(function(){p4.classList.add('two')},2600))}
   }
   function leave(slide,dir,done){
