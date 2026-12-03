@@ -647,7 +647,7 @@ body{transition:background .9s cubic-bezier(.6,0,.1,1)}
       ['Praha',14.42,50.09,'b'],['Londýn',-0.13,51.51,'b'],['New York',-74.0,40.71,'l'],['Petrohrad',30.3,59.94,'b'],
       ['Joškar-Ola',47.89,56.63,''],['Kyjev',30.52,50.45,'l'],['Slovjansk',37.6,48.85,'l'],['Severodoněck',38.49,48.95,''],
       ['Mariupol',37.55,47.10,'l'],['Jerevan',44.5,40.18,'b'],['Dušanbe',68.78,38.56,''],['Biškek',74.59,42.87,'br'],
-      ['Taškent',69.24,41.31,'nw'],['Lvov',24.03,49.84,'l'],['Bukurešť',26.10,44.43,'l']
+      ['Taškent',69.24,41.31,'nw'],['Lvov',24.03,49.84,'l'],['Bukurešť',26.10,44.43,'']
     ];
     var path=[0,1,2,3,4,5,6,9,14,10,11,12,10,13];
     // ten administrations along the line of contact (Mariupol is in cities); positions from memory
@@ -665,7 +665,7 @@ body{transition:background .9s cubic-bezier(.6,0,.1,1)}
       {k:'2017–2020',t:'Ukrajina',p:'Kyjev · od stážisty po koordinátora konsorcia · z 50 tis. na 8 mil. USD',ph:'foto: Kyjev',img:PH.kyiv,cr:'Rbrechko · CC BY-SA 4.0',c:[30.52,50.45],z:1.9,seen:[5],legs:5},
       {k:'Východ Ukrajiny',t:'Slovjansk',p:'Oblastní správy · 10 okresních a městských správ · záchranná služba · klíčové podniky',ph:'foto: Donbas',img:PH.sloviansk_donbas,cr:'Serhii Bobok · CC BY-SA 4.0',c:[36.194,48.294],z:7.5,seen:[6,7,8],legs:6,loc:1,nf:1,g:['occ','tw']},
       {k:'Nová pobočka',t:'Arménie',p:'Spuštěna za čtyři týdny, za války o Náhorní Karabach',ph:'foto: Arménie',img:PH.armenia,cr:'Diego Delso · CC BY-SA 4.0',c:[44.5,40.18],z:3.2,f:[660,340],seen:[9],legs:7,g:['az','am','nk']},
-      {k:'2022',t:'Rumunsko',p:'Vstup jsem nedoporučil · vedení to přijalo',ph:'foto: Bukurešť',img:PH.romania,cr:'Crislia · CC BY-SA 4.0',c:[24.0,46.2],z:1.5,seen:[14],legs:8,nf:1,ro:1},
+      {k:'2022',t:'Rumunsko',p:'Vstup jsem nedoporučil · vedení to přijalo',ph:'foto: Bukurešť',img:PH.romania,cr:'Crislia · CC BY-SA 4.0',c:[22.5,47.0],z:1.5,seen:[14],legs:8,nf:1,ro:1},
       {k:'2022–2025',t:'Tádžikistán',p:'Ředitel pobočky · tendr za 0,8 mil. USD · 15 rámcových smluv s dodavateli',ph:'foto: Dušanbe',img:PH.dushanbe_tajikistan,cr:'Ninara · CC BY 2.0',c:[68.78,38.56],z:3.4,f:[700,340],seen:[10],legs:9,g:['tj']},
       {k:'2025–2026',t:'Střední Asie',p:'Regionální ředitel · 100+ lidí · víceleté portfolio 30+ mil. USD',ph:'foto: Střední Asie',img:PH.central_asia,cr:'Ziegler175 · CC BY-SA 4.0',c:[68.15,41.15],z:1.8,f:[720,380],seen:[11,12],legs:12,nf:1,g:['tj','kg','uz']},
       {k:'Další kancelář',t:'Lvov',p:'Pro české firmy',ph:'foto: Lvov',img:PH.lviv,cr:'Aeou · CC BY-SA 4.0',c:[24.03,49.84],z:1.9,seen:[13],legs:13}
@@ -691,8 +691,8 @@ body{transition:background .9s cubic-bezier(.6,0,.1,1)}
       if(CT.eu)h+='<path class="euf" d="'+P(CT.eu)+'"/>';
       if(CT.uafull)h+='<path class="uao" pathLength="1" d="'+P(CT.uafull)+'"/>';
       var cx=X(15.5),cy=Y(49.8);
-      for(var s=0;s<12;s++){var a=s*Math.PI/6,sx=cx+34*Math.sin(a),sy=cy-34*Math.cos(a),pts=[];
-        for(var k=0;k<10;k++){var r=k%2?2.9:7.2,b=k*Math.PI/5;pts.push((sx+r*Math.sin(b)).toFixed(1)+','+(sy-r*Math.cos(b)).toFixed(1))}
+      for(var s=0;s<12;s++){var a=s*Math.PI/6,sx=cx+58*Math.sin(a),sy=cy-58*Math.cos(a),pts=[];
+        for(var k=0;k<10;k++){var r=k%2?3.6:9.0,b=k*Math.PI/5;pts.push((sx+r*Math.sin(b)).toFixed(1)+','+(sy-r*Math.cos(b)).toFixed(1))}
         h+='<polygon class="star" points="'+pts.join(' ')+'"/>'}
       atk.forEach(function(q){h+='<path class="atk" pathLength="1" marker-end="url(#rah)" d="M'+X(q[0][0]).toFixed(1)+' '+Y(q[0][1]).toFixed(1)+'L'+X(q[1][0]).toFixed(1)+' '+Y(q[1][1]).toFixed(1)+'"/>'});
       flows.forEach(function(f){h+='<path class="flow" fill="none" stroke="none" d="M'+f.map(function(q){return X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)}).join('L')+'"/>';
